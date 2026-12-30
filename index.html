@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maromba Máxima — Simulador de treinos</title>
+  <meta name="description" content="Simulador minimalista de sequência de treinos semanais.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23ff4a1c'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot"></span>Maromba Máxima</div>
+    <nav class="top-actions">
+      <button id="catalogBtn" class="link">Exercícios</button>
+      <button id="copyBtn" class="link">Copiar plano</button>
+      <button id="themeBtn" class="icon" aria-label="Alternar tema" title="Alternar tema">◐</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">01 — Frequência</p>
+      <h1>Quantos dias por semana<br>você vai treinar?</h1>
+      <div class="freq" id="freq" role="radiogroup" aria-label="Treinos por semana"></div>
+      <p class="freq-caption" id="freqCaption"></p>
+    </section>
+
+    <section class="config">
+      <p class="eyebrow">02 — Perfil &amp; Ajustes</p>
+      <div class="profiles" id="profiles" role="radiogroup" aria-label="Perfil de treinamento"></div>
+      <p class="profile-caption" id="profileCaption"></p>
+      <p class="sentence">
+        Treino <button class="pick" data-key="profile"></button> com foco em <button class="pick" data-key="goal"></button>,
+        no nível <button class="pick" data-key="level"></button>,
+        usando a divisão <button class="pick" data-key="split"></button>.
+      </p>
+      <p class="hint">Clique nas palavras sublinhadas para alternar &nbsp;·&nbsp; teclas <kbd>1</kbd>–<kbd>7</kbd> mudam a frequência</p>
+    </section>
+
+    <section class="week-section">
+      <div class="section-head">
+        <p class="eyebrow">03 — Semana</p>
+        <div class="meso" id="meso" role="tablist" aria-label="Semana do mesociclo"></div>
+      </div>
+      <div class="week" id="week"></div>
+      <div class="week-foot">
+        <span id="weekStats" class="mono small muted"></span>
+        <div class="week-tools">
+          <button class="chip" id="sourceBtn" title="Alternar fonte dos exercícios"></button>
+          <button class="link" id="shuffleBtn">↻ Variar exercícios</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="day" id="day"></section>
+
+    <section class="volume-section">
+      <div class="section-head">
+        <p class="eyebrow">04 — Volume semanal por músculo</p>
+        <span class="mono small muted" id="volLegend"></span>
+      </div>
+      <div class="volume" id="volume"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Maromba Máxima</span>
+    <span class="muted">Simulação educativa. Consulte um profissional de educação física.</span>
+  </footer>
+
+  <div class="player" id="player" hidden></div>
+  <div class="catalog" id="catalog" hidden></div>
+  <div class="ex-modal" id="exModal" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="exercises-db.js?v=5"></script>
+  <script src="icons.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
